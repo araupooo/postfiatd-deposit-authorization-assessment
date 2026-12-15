@@ -1,0 +1,67 @@
+case=unauthorized-deposit result=REJECT tecNO_PERMISSION
+case=open-account-deposit result=ACCEPT deposit
+case=valid-preauth-create result=ACCEPT preauth-created
+case=authorized-deposit result=ACCEPT deposit-preauthorized
+case=authorized-ripple-deposit result=ACCEPT deposit-preauthorized
+case=duplicate-preauth result=REJECT tecDUPLICATE
+case=self-preauth result=REJECT temCANNOT_PREAUTH_SELF
+case=both-fields-malformed result=REJECT temMALFORMED
+case=zero-target result=REJECT temINVALID_ACCOUNT_ID
+case=no-target result=REJECT tecNO_TARGET
+case=unauthorize-cancel result=ACCEPT preauth-removed
+case=deposit-after-unauthorize result=REJECT tecNO_PERMISSION
+case=unauthorize-missing result=REJECT tecNO_ENTRY
+case=credential-preauth-create result=ACCEPT credential-preauth-created
+case=credential-preauth-duplicate result=REJECT tecDUPLICATE
+case=credential-no-issuer result=REJECT tecNO_ISSUER
+case=credential-deposit result=ACCEPT deposit-preauthorized
+case=credential-expired result=REJECT tecEXPIRED
+case=credential-unauthorize result=ACCEPT credential-preauth-removed
+case=amendment-depositauth-off result=ACCEPT deposit
+case=amendment-preauth-off-ripple result=REJECT tecNO_PERMISSION
+case=amendment-credentials-off result=REJECT featureCredentials-disabled
+case=unwedge-exception result=ACCEPT deposit-unwedge-exception
+case=unwedge-boundary-exceeded result=REJECT tecNO_PERMISSION
+case=insufficient-reserve result=REJECT tecINSUFFICIENT_RESERVE
+case=dir-full result=REJECT tecDIR_FULL
+case=resource-exhaustion-20-preauth result=ACCEPT owner_count=20 reserve-modelled=50
+case=delete-to-depositauth-blocked result=REJECT tecNO_PERMISSION
+case=preauth-for-delete result=ACCEPT preauth-created
+case=delete-to-depositauth-allowed result=ACCEPT account-delete preauth-cleaned=0
+case=delete-cleans-owned-preauth result=ACCEPT account-delete preauth-cleaned=1
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=525633b12cd6057bf21524f63784d932ceedcc515dbdf1c99dc72cbea310c4ff actual=b7e8c5f782972e6acfb5ddfa8b2c5cfd8aea8ee1f7d6d25a5da09afe905b4237 result=ABORT before-regeneration
+result case=amendment-credentials-off final=REJECT featureCredentials-disabled expected=REJECT featureCredentials-disabled
+result case=amendment-depositauth-off final=ACCEPT deposit expected=ACCEPT deposit
+result case=amendment-preauth-off-ripple final=REJECT tecNO_PERMISSION expected=REJECT tecNO_PERMISSION
+result case=authorized-deposit final=ACCEPT deposit-preauthorized expected=ACCEPT deposit-preauthorized
+result case=authorized-ripple-deposit final=ACCEPT deposit-preauthorized expected=ACCEPT deposit-preauthorized
+result case=both-fields-malformed final=REJECT temMALFORMED expected=REJECT temMALFORMED
+result case=credential-deposit final=ACCEPT deposit-preauthorized expected=ACCEPT deposit-preauthorized
+result case=credential-expired final=REJECT tecEXPIRED expected=REJECT tecEXPIRED
+result case=credential-no-issuer final=REJECT tecNO_ISSUER expected=REJECT tecNO_ISSUER
+result case=credential-preauth-create final=ACCEPT credential-preauth-created expected=ACCEPT credential-preauth-created
+result case=credential-preauth-duplicate final=REJECT tecDUPLICATE expected=REJECT tecDUPLICATE
+result case=credential-unauthorize final=ACCEPT credential-preauth-removed expected=ACCEPT credential-preauth-removed
+result case=delete-cleans-owned-preauth final=ACCEPT account-delete preauth-cleaned=1 expected=ACCEPT account-delete preauth-cleaned=1
+result case=delete-to-depositauth-allowed final=ACCEPT account-delete preauth-cleaned=0 expected=ACCEPT account-delete preauth-cleaned=0
+result case=delete-to-depositauth-blocked final=REJECT tecNO_PERMISSION expected=REJECT tecNO_PERMISSION
+result case=deposit-after-unauthorize final=REJECT tecNO_PERMISSION expected=REJECT tecNO_PERMISSION
+result case=dir-full final=REJECT tecDIR_FULL expected=REJECT tecDIR_FULL
+result case=duplicate-preauth final=REJECT tecDUPLICATE expected=REJECT tecDUPLICATE
+result case=insufficient-reserve final=REJECT tecINSUFFICIENT_RESERVE expected=REJECT tecINSUFFICIENT_RESERVE
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=no-target final=REJECT tecNO_TARGET expected=REJECT tecNO_TARGET
+result case=open-account-deposit final=ACCEPT deposit expected=ACCEPT deposit
+result case=preauth-for-delete final=ACCEPT preauth-created expected=ACCEPT preauth-created
+result case=resource-exhaustion-20-preauth final=ACCEPT owner_count=20 reserve-modelled=50 expected=ACCEPT owner_count=20 reserve-modelled=50
+result case=self-preauth final=REJECT temCANNOT_PREAUTH_SELF expected=REJECT temCANNOT_PREAUTH_SELF
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=unauthorize-cancel final=ACCEPT preauth-removed expected=ACCEPT preauth-removed
+result case=unauthorize-missing final=REJECT tecNO_ENTRY expected=REJECT tecNO_ENTRY
+result case=unauthorized-deposit final=REJECT tecNO_PERMISSION expected=REJECT tecNO_PERMISSION
+result case=unwedge-boundary-exceeded final=REJECT tecNO_PERMISSION expected=REJECT tecNO_PERMISSION
+result case=unwedge-exception final=ACCEPT deposit-unwedge-exception expected=ACCEPT deposit-unwedge-exception
+result case=valid-preauth-create final=ACCEPT preauth-created expected=ACCEPT preauth-created
+result case=zero-target final=REJECT temINVALID_ACCOUNT_ID expected=REJECT temINVALID_ACCOUNT_ID
+harness=PASS
